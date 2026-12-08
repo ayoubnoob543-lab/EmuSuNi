@@ -70,20 +70,25 @@ enum class SystemId
   GAMECUBE = 26,    // the Nintendo GameCube (experimental): Dolphin (EMUSUNI_GAMECUBE, with-gamecube; 26 with or without
                     // OpenBOR, the PS Vita and MUGEN)
 #endif
+  // The eleven requested systems keep stable IDs after the existing systems. They are only exposed
+  // in builds whose matching core objects and frontend support are linked.
+  SEGACD = 27,
+  SEGA32X = 28,
+  PCECD = 29,
+  NGP = 30,
+  NGPC = 31,
+  WONDERSWAN = 32,
+  WONDERSWANCOLOR = 33,
+  ATARILYNX = 34,
+  PCFX = 35,
+  VECTREX = 36,
+  WII = 37,
 };
 // The most there can be: Systems() has those of this build (at most 64: the settings' console masks are 64-bit,
 // Settings.h FOR_ALL).
-#if defined(EMUSUNI_GAMECUBE)
-constexpr int SYSTEM_COUNT = 27;
-#elif defined(EMUSUNI_MUGEN)
-constexpr int SYSTEM_COUNT = 26;
-#elif defined(EMUSUNI_VITA)
-constexpr int SYSTEM_COUNT = 25;
-#elif defined(EMUSUNI_OPENBOR)
-constexpr int SYSTEM_COUNT = 24;
-#else
-constexpr int SYSTEM_COUNT = 23;
-#endif
+// IDs 0-26 are the existing systems (some optional); IDs 27-37 are reserved for the
+// eleven-system expansion. Keep the settings bitmasks within their 64-bit representation.
+constexpr int SYSTEM_COUNT = 38;
 
 struct System
 {
