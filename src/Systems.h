@@ -71,7 +71,7 @@ enum class SystemId
                     // OpenBOR, the PS Vita and MUGEN)
 #endif
 };
-// The most there can be: Systems() has those of this build (at most 32: the settings' console masks are 32-bit,
+// The most there can be: Systems() has those of this build (at most 64: the settings' console masks are 64-bit,
 // Settings.h FOR_ALL).
 #if defined(EMUSUNI_GAMECUBE)
 constexpr int SYSTEM_COUNT = 27;
