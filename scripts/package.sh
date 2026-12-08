@@ -125,9 +125,16 @@ fi
 echo "$VERSION" > "$STAGE/xmb/version.txt"
 # (01.97) What the stage's loose files cost: a package keeps each file in whole 64 KiB blocks (01.96's Dolphin Sys
 # folder: 728 files of 1.2 MB took 46 MB). Says so, stops nothing.
-python3 -I "$HERE/preflight.py" --stage "$STAGE" || true
+# A failed stage check must stop packaging; otherwise a broken/incomplete PKG is still emitted.
+python3 -I "$HERE/preflight.py" --stage "$STAGE"
 # The Sony Piglet modules aren't used (the display is Mesa's RADV): an empty module folder.
 mkdir -p "$BUILD/no-modules"
 # Plain param.sfo values: the homebrew identity RADV needs (see build.sh).
-SFO_STYLE=plain DOLPHIN_PS4_MODULES_DIR="$BUILD/no-modules" "$HERE/make-pkg.sh" "$STAGE" "$TITLE_ID" "$TITLE" "$VERSION" "$LABEL" "$OUT"
-ls -la "$OUT"
+PKG_PATH="$(SFO_STYLE=plain DOLPHIN_PS4_MODULES_DIR="$BUILD/no-modules" \
+    "$HERE/make-pkg.sh" "$STAGE" "$TITLE_ID" "$TITLE" "$VERSION" "$LABEL" "$OUT")"
+if [ ! -s "$PKG_PATH" ]; then
+    echo "package: PKG was not created or is empty: $PKG_PATH" >&2
+    exit 1
+fi
+echo "package: verified non-empty PKG: $PKG_PATH"
+ls -lh "$PKG_PATH"
